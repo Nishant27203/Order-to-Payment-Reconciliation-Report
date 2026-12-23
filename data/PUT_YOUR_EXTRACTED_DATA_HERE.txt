@@ -1,7 +1,0 @@
-Extract your 3 zip files on your computer and place the cleaned/anonymized data files
-(.csv, .xlsx, or .sql) directly in this folder (do NOT upload raw .zip archives).
-
-Important: Remove or anonymize any confidential, client, or personal records before
-uploading to a public GitHub repository.
-
-You can delete this instruction file after adding your extracted files.
