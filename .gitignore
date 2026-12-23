@@ -1,0 +1,16 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Power BI temporary & cache files
+*.pbix.tmp
+*.abf
+*.log
+~$*
+
+# Raw / private / oversized local archives
+*.zip
+*.bak
+data/private/
+data/raw_confidential/

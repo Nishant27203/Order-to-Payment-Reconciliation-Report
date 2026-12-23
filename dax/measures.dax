@@ -1,0 +1,37 @@
+// ============================================================================
+// Order-to-Payment Data Reconciliation & Exception Report — DAX Reference
+// ============================================================================
+// Verified Measure from project model:
+//   - Monetary Exceptions (uses recon_exceptions[exception_type])
+//
+// Template Measures (adapt table/column names to match your .pbix model):
+//   - Prevents "--" / BLANK() display on KPI cards using COALESCE(..., 0)
+//   - Prevents divide-by-zero errors using DIVIDE(..., ..., 0)
+// ============================================================================
+
+// [Verified] Monetary Exceptions
+Monetary Exceptions =
+CALCULATE(
+    [Exception Count],
+    recon_exceptions[exception_type] = "Monetary"
+)
+
+// [Recommended Safe-Zero Templates — verify column names in your .pbix]
+
+// Leakage % (Format as Percentage: 0.00% in Power BI Measure tools)
+// Leakage % =
+// DIVIDE([Total Leakage], [Expected Net], 0)
+
+// L3 Escalations (wrap existing logic with COALESCE so zero displays as 0, not "--")
+// L3 Escalations =
+// COALESCE(
+//     CALCULATE([Exception Count], recon_exceptions[severity] = "L3"),
+//     0
+// )
+
+// Batch Short Credit (wrap existing logic with COALESCE so zero displays as 0, not "--")
+// Batch Short Credit =
+// COALESCE(
+//     CALCULATE([Exception Count], recon_exceptions[issue_type] = "Batch Short Credit"),
+//     0
+// )

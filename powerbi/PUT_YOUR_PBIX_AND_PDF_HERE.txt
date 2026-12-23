@@ -1,0 +1,7 @@
+Place your local Power BI report files in this folder before uploading to GitHub:
+
+1. Order-to-Payment-Reconciliation.pbix  (saved from Power BI Desktop via Ctrl + S)
+2. Order-to-Payment-Reconciliation.pdf   (exported via File -> Export -> Export to PDF)
+
+Note: Keep each file under 25 MB for GitHub browser drag-and-drop upload.
+You can delete this instruction file after adding your real .pbix and .pdf files.
